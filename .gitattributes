@@ -1,0 +1,3 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+# Archived layout: recovered/stealer/ (Python) and recovered/panel/ (UI assets) use LF.
