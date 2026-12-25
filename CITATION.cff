@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite this report when referencing the analysis."
 type: report
-title: "SilentNet: Field Report on a Blockchain-Routed MaaS Infostealer"
+title: "SilentNet Field Report: A Blockchain-Routed MaaS Infostealer"
 authors:
   - name: "zerovexz"
-repository-code: "https://github.com/zerovexz/silentnet-analysis"
-url: "https://github.com/zerovexz/silentnet-analysis"
+repository-code: "https://github.com/zerovexz/silentnet-field-report"
+url: "https://github.com/zerovexz/silentnet-field-report"
 abstract: "Field analysis of the SilentNet Java infostealer and RAT delivered as a Fabric mod, including 30 recovered Python modules, the reconstructed C2 panel, and verification scripts for the documented server-side vulnerabilities."
 keywords:
   - "reverse-engineering"

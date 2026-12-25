@@ -2,6 +2,12 @@
 
 Notable revisions to the SilentNet analysis repository.
 
+## v1.2.0 - 2026-12-25
+
+- Renamed the repository to `silentnet-field-report`.
+- Updated the README title, citation metadata, and repository links for the new name.
+- No change to the underlying analysis.
+
 ## v1.1.0 - 2026-12-25
 
 - Reorganised the recovered material into `recovered/stealer/`, `recovered/panel/`, and `verification/`, and rewrote the README.
