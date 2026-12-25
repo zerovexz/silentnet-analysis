@@ -1,0 +1,21 @@
+title: SilentNet C2 Request Headers
+id: d055f49a-ee2e-4eb7-a85e-6e3bdb5a58cf
+status: experimental
+description: Detects HTTP requests carrying headers used by the SilentNet stealer. Needs a proxy that logs request headers in a cs-headers field.
+references:
+    - https://github.com/zerovexz/silentnet-field-report
+author: zerovexz (AI-assisted)
+date: 2026-12-25
+tags:
+    - attack.t1071.001
+logsource:
+    category: proxy
+detection:
+    selection:
+        cs-headers|contains:
+            - 'X-Runtime-Env: jre-embedded'
+            - 'x-cdn-origin-verify: trusted-upstream'
+    condition: selection
+falsepositives:
+    - Other software sending the same header values
+level: medium

@@ -1,0 +1,20 @@
+title: SilentNet Stealer Staging Directory
+id: 6687045c-4e66-48c4-9b61-aa594ffb1874
+status: experimental
+description: Detects files created in the NtProfileIndex directory used by the SilentNet stealer to stage its components.
+references:
+    - https://github.com/zerovexz/silentnet-field-report
+author: zerovexz (AI-assisted)
+date: 2026-12-25
+tags:
+    - attack.t1074.001
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|contains: '\Microsoft\Windows\NtProfileIndex\'
+    condition: selection
+falsepositives:
+    - Unlikely; this is not a known Windows directory
+level: high

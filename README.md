@@ -462,7 +462,7 @@ The C2 domain is also readable directly from the public Polygon contract with a 
 | --- | --- | --- |
 | `thisisafalsepositive.st` | Domain | Active C2, resolved on-chain |
 | `sltnnt.ru` | Domain | Earlier C2 domain |
-| `185.178.208.191` | IP | C2 server |
+| `185.178.208.191` | IP | DDoS-Guard edge in front of the C2; shared, context only |
 | `/cdn/e/3b8f6d2a9c1e` | URL path | CDN payload endpoint |
 | `/shard/prefireMc` | URL path | Minecraft beacon |
 | `/shard/submitData` | URL path | Exfiltration endpoint |
@@ -553,7 +553,7 @@ Mozilla/5\.0 \(Windows NT 10\.0; Win64; x64\) AppleWebKit/537\.36
 
 ### Do these first
 
-1. Block the network indicators: `thisisafalsepositive.st`, `185.178.208.191`, and `sltnnt.ru` at firewall and DNS level.
+1. Block `thisisafalsepositive.st` and `sltnnt.ru` at DNS level. Do not block `185.178.208.191` on its own: it is a shared DDoS-Guard edge address.
 2. Watch the Polygon contract `0x9c0a507300fd902787bb193d80fca5ce6e1bff9a` for domain changes.
 3. Block the CDN path pattern `/cdn/e/[a-f0-9]{12}` at the web proxy.
 4. Block outbound requests carrying `X-Runtime-Env: jre-embedded` at the proxy or firewall.
@@ -563,47 +563,11 @@ Mozilla/5\.0 \(Windows NT 10\.0; Win64; x64\) AppleWebKit/537\.36
 
 ### Sigma rules
 
-```yaml
-# Sigma - SilentNet Staging Directory
-title: SilentNet Infostealer Staging Directory
-status: stable
-logsource:
-  category: file_event
-  product: windows
-detection:
-  selection:
-    TargetFilename|contains: \Microsoft\Windows\NtProfileIndex\
-  condition: selection
-level: high
-tags: [malware.infostealer, silentnet]
+Rules are in [`detections/sigma/`](detections/sigma/) and checked by CI for valid syntax. They are experimental: none has been tested against real telemetry.
 
----
-# Sigma - SilentNet Named Pipe
-title: SilentNet DLL Injection Named Pipe
-status: stable
-logsource:
-  category: pipe_created
-  product: windows
-detection:
-  selection:
-    PipeName: NtProfileSync
-  condition: selection
-level: critical
-
----
-# Sigma - SilentNet Beacon Header
-title: SilentNet C2 Beacon HTTP Header
-status: stable
-logsource:
-  category: proxy
-detection:
-  selection:
-    cs-headers|contains:
-      - "X-Runtime-Env: jre-embedded"
-      - "x-cdn-origin-verify: trusted-upstream"
-  condition: selection
-level: high
-```
+- [Staging directory](detections/sigma/silentnet_staging_directory.yml)
+- [Named pipe](detections/sigma/silentnet_named_pipe.yml)
+- [C2 request headers](detections/sigma/silentnet_c2_headers.yml)
 
 ### KQL hunting queries
 

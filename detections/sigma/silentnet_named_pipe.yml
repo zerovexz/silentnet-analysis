@@ -1,0 +1,20 @@
+title: SilentNet Named Pipe
+id: beec9a9e-2816-462d-8ca4-b7bba40462b0
+status: experimental
+description: Detects creation of the named pipe used by the SilentNet stealer during DLL injection.
+references:
+    - https://github.com/zerovexz/silentnet-field-report
+author: zerovexz (AI-assisted)
+date: 2026-12-25
+tags:
+    - attack.t1055
+logsource:
+    category: pipe_created
+    product: windows
+detection:
+    selection:
+        PipeName: '\NtProfileSync'
+    condition: selection
+falsepositives:
+    - Unrelated software that happens to use the same pipe name
+level: high
