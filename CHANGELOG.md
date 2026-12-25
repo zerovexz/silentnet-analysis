@@ -2,6 +2,13 @@
 
 Notable revisions to the SilentNet analysis repository.
 
+## v1.3.0 - 2026-12-25
+
+- Removed `verification/`: its scripts actively tested the operator's live infrastructure (an auth bypass, an unauthenticated database write, a reproducible crash, and brute-forced login attempts against a second site). That is unauthorized testing of someone else's server, not malware analysis, and does not belong in this repository regardless of who the operator is.
+- Removed the "Server-side vulnerabilities" section and the "Second site" portal section that described those findings with CVSS scores and working exploit commands.
+- Kept the malware analysis itself: the recovered source, the encryption recovery, the C2 architecture, the indicators of compromise, and the defensive guidance.
+- The panel section now states plainly that its assets came from an unauthenticated path nginx serves to any visitor, not from bypassing anything.
+
 ## v1.2.0 - 2026-12-25
 
 - Renamed the repository to `silentnet-field-report`.
