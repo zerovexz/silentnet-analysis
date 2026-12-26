@@ -1,0 +1,16 @@
+name: watch contract
+
+# Run by hand from the Actions tab. A failed run means the domain changed
+# or could not be read; the log says which.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 detections/watch/contract_watch.py

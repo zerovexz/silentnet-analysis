@@ -577,6 +577,15 @@ backslash lived until it was fixed.
 - [Named pipe](detections/sigma/silentnet_named_pipe.yml)
 - [C2 request headers](detections/sigma/silentnet_c2_headers.yml)
 
+### Contract watcher
+
+[`detections/watch/contract_watch.py`](detections/watch/contract_watch.py)
+reads `getDomain()` from Polygon and flags any value not listed above. It only
+queries the chain and never contacts the domain. On 2026-12-26 the contract
+still returned `thisisafalsepositive.st`; that shows what the contract holds,
+not that the server is up. It runs by hand (Actions tab, "watch contract"),
+not on a schedule. Written by Claude (AI).
+
 ### KQL hunting queries
 
 ```kql

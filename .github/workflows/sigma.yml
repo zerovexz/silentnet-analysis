@@ -16,3 +16,4 @@ jobs:
       - run: sigma check detections/sigma
       - run: pip install pyyaml
       - run: python -m unittest discover -s detections/replay -v
+      - run: python -m unittest discover -s detections/watch -v
