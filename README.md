@@ -563,7 +563,15 @@ Mozilla/5\.0 \(Windows NT 10\.0; Win64; x64\) AppleWebKit/537\.36
 
 ### Sigma rules
 
-Rules are in [`detections/sigma/`](detections/sigma/) and checked by CI for valid syntax. They are experimental: none has been tested against real telemetry.
+Rules are in [`detections/sigma/`](detections/sigma/) and checked by CI for
+valid syntax. [`detections/replay/`](detections/replay/) goes further: it
+replays each rule's own selection logic against a realistic synthetic log
+event (a Sysmon-shaped pipe-creation or file-creation record, a proxy
+request) and checks that it fires on the attack event and not on a similar,
+unrelated one. This is still not real telemetry; it is the gap between
+"the YAML parses" and "the rule's logic actually matches the thing it
+claims to detect," which is where the named-pipe rule's missing leading
+backslash lived until it was fixed.
 
 - [Staging directory](detections/sigma/silentnet_staging_directory.yml)
 - [Named pipe](detections/sigma/silentnet_named_pipe.yml)
